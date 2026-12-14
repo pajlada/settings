@@ -18,10 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+
       - uses: jidicula/clang-format-action@v4.18.0
         with:
           clang-format-version: "19"
 
-      - uses: actionsx/prettier@v3
-        with:
-          args: --check .
+      - name: Check formatting with Prettier
+        run: |
+          npx prettier@3.8.1 --write .
+
+      - name: Show diff
+        run: git --no-pager diff --exit-code --color=never
