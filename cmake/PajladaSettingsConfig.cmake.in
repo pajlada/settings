@@ -7,4 +7,6 @@ find_dependency(PajladaSignals REQUIRED)
 
 include(${CMAKE_CURRENT_LIST_DIR}/PajladaSettingsTargets.cmake)
 
-add_library(Pajlada::Settings ALIAS PajladaSettings)
+if(NOT TARGET Pajlada::Settings)
+    add_library(Pajlada::Settings ALIAS PajladaSettings)
+endif()
