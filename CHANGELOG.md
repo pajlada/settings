@@ -7,6 +7,7 @@
 - Minor: Added experimental `std::variant` support. Requires pre-release of PajladaSerialize. (#176)
 - Minor: You can now check if the setting would have returned a default value with `hasValueBeenSet`. (#177)
 - Bugfix: Resetting to a default value will now return the . (#177)
+- Dev: Check for target existance in CMake config file. (#195)
 
 ## v0.5.0
 
